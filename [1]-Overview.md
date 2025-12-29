@@ -1,1 +1,135 @@
-Overview
+## Introduction
+
+The main goal of this section is to explain how this template works under the hood. It details the different components involved and how they interact with each other.
+
+## Vite as a build tool
+
+By default, [Vite](https://vite.dev/) treats your project as an application and uses `<root>/index.html` as the entry point to generate an app bundle. However, this is not what we want here — we want [Vite](https://vite.dev/) to generate a library bundle.
+
+Fortunately, [Vite provides a dedicated Library Mode for this purpose](https://vite.dev/guide/build#library-mode). By enabling it via the `build.lib` configuration option, we can instruct [Vite](https://vite.dev/) to bundle specific entry files.
+
+In this template, we define [two library entry points](https://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L17):
+
+- `<root>/src/core/index.ts`: generates the vanilla (framework-agnostic) version of the library
+
+- `<root>/src/react/index.ts`: generates the React-specific version of the library
+
+These entry files should explicitly export every feature that you want to expose to consumers of your library.
+
+Additionally, to keep the library bundle as small as possible, we externalize dependencies that should not be bundled. In particular, we do not want to bundle `react` into the output. To achieve this, [dependencies such as `react` are listed in `build.rollupOptions.external`](https://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L25), which tells [Rollup](https://rollupjs.org/) (and therefore [Vite](https://vite.dev/)) not to include them in the final bundle. These dependencies must also be [declared as `peerDependencies` in `package.json`](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L74). This communicates to consumers that they must provide these dependencies themselves for the library to function correctly. Furthermore, the [same dependencies should also be listed under `devDependencies`](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L65). In that way, you can use them during your development and are not installed as your package dependencies when a consumer installs your library.
+
+Finally, to provide first-class [TypeScript](https://www.typescriptlang.org/) support, this template uses `vite-plugin-dts` to generate .d.ts declaration files.
+
+We mostly follow the recommended configuration, with one important customization: files inside the dev/ directory are excluded. This is necessary because tsconfig.app.json includes that folder (via its include option), and without this exclusion, vite-plugin-dts would also generate declaration files for development-only code.
+
+Library public API via package.json
+
+When running npm run build, Vite generates the following outputs:
+
+dist/core.js and dist/core/index.d.ts
+
+dist/react.js and dist/react/index.d.ts
+
+However, generating files is not enough—we must also define how consumers are allowed to import the library. Modern Node.js versions and bundlers rely on the exports field in package.json to determine a package’s public API.
+
+The exports field maps import paths to actual files in your package. The special key "." represents the package root.
+
+For example:
+
+{
+  "name": "my-awesome-lib",
+  "exports": {
+    ".": "./index.js",
+    "./submodule": "./src/submodule.js"
+  }
+}
+
+
+This configuration allows:
+
+import lib from "my-awesome-lib" → resolves to ./index.js
+
+import submodule from "my-awesome-lib/submodule" → resolves to ./src/submodule.js
+
+How this template uses exports
+
+In this template, we expose:
+
+the vanilla version via my-lib/core
+
+the React version via my-lib/react
+
+Each export entry also specifies its corresponding TypeScript declaration file using the types condition.
+
+As a result:
+
+import lib from "my-lib/core" provides the vanilla implementation
+
+import lib from "my-lib/react" provides the React implementation
+
+[!NOTE]
+Make sure to export all relevant runtime APIs and useful TypeScript types from src/core/index.ts and src/react/index.ts, so they are available to TypeScript consumers.
+
+[!NOTE]
+The main field also defines a package entry point, but when exports is present, it takes precedence in environments that support it.
+We still define main and types as a fallback for older tooling that does not yet support the exports field.
+
+[!NOTE]
+The exports field strictly defines your public API.
+In environments that support it, importing any path not listed in exports will result in an ERR_PACKAGE_PATH_NOT_EXPORTED error.
+By contrast, environments that rely only on main allow importing arbitrary internal files.
+
+[!NOTE]
+Other relevant package.json fields worth mentioning:
+
+files: Controls which files are included when publishing to npm. In this template, only the dist/ directory is explicitly listed. Files such as README.md, LICENSE, and package.json are always included automatically.
+
+publishConfig: Defines publish-time settings. Scoped packages are private by default, so we explicitly mark the package as public to avoid accidental publish errors.
+
+private: When set to true, npm refuses to publish the package. This is useful for templates and internal packages and is enabled by default here.
+
+Development
+
+Once the build setup and public API are defined, the project is ready for development.
+
+To provide a good development experience, this template includes a local development site located in the [dev/](https://github.com/d3p1/lib-ts-react-template/wiki/%5B1%5D-Overview/dev)
+ folder. Since Vite serves all files under <root>, you can access it at:
+
+http://localhost:5173/dev/
+
+
+Inside this development site, you can install the local version of the library without publishing it by running:
+
+npm install ../
+
+
+(Remember to remove the sample dependency beforehand.)
+
+This setup allows you to validate changes to the library in real time during development.
+
+Commit conventions
+
+Every commit must follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+ format:
+
+<type>(<scope>): <description> [<issue-number>]
+
+
+This convention is required by the [release workflow](https://github.com/d3p1/lib-ts-react-template/wiki/%5B1%5D-Overview/.github/workflows/release.yml)
+, which analyzes commit messages to automatically determine version bumps and generate release notes.
+
+[!NOTE]
+This project uses Husky and Commitlint with a custom configuration to enforce this commit format.
+
+Ship
+
+On every push, the [automated release workflow](https://github.com/d3p1/lib-ts-react-template/wiki/%5B1%5D-Overview/.github/workflows/release.yml)
+ is triggered.
+
+It uses a custom wrapper around Semantic Releasify to:
+
+generate or update a CHANGELOG.md,
+
+create a GitHub release,
+
+and publish the package to npm.
