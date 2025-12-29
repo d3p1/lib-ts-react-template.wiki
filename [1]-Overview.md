@@ -20,9 +20,9 @@ Additionally, to keep the library bundle as small as possible, we externalize de
 
 Finally, to provide first-class [TypeScript](https://www.typescriptlang.org/) support, this template uses [`vite-plugin-dts`](https://www.npmjs.com/package/vite-plugin-dts) to generate `.d.ts` declaration files. We mostly follow the [recommended configuration](http://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L32), with one important customization: [files inside the `dev/` directory are excluded](https://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L33). This is necessary because [`tsconfig.app.json` includes that folder](https://github.com/d3p1/lib-ts-react-template/blob/main/tsconfig.app.json#L28) (so this directory that hosts the development site can use [TypeScript](https://www.typescriptlang.org/)), and without this exclusion, [`vite-plugin-dts`](https://www.npmjs.com/package/vite-plugin-dts) would also generate declaration files for development-only code.
 
-Library public API via package.json
+## Library public API via `package.json`
 
-When running npm run build, Vite generates the following outputs:
+When running `npm run build`, [Vite](https://vite.dev/) generates the following outputs:
 
 dist/core.js and dist/core/index.d.ts
 
@@ -91,7 +91,7 @@ Development
 Once the build setup and public API are defined, the project is ready for development.
 
 To provide a good development experience, this template includes a local development site located in the [dev/](https://github.com/d3p1/lib-ts-react-template/wiki/%5B1%5D-Overview/dev)
- folder. Since Vite serves all files under <root>, you can access it at:
+ folder. Since [Vite](https://vite.dev/) serves all files under <root>, you can access it at:
 
 http://localhost:5173/dev/
 
