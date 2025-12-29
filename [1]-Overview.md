@@ -22,18 +22,19 @@ Finally, to provide first-class [TypeScript](https://www.typescriptlang.org/) su
 
 ## Library public API via `package.json`
 
-When running `npm run build`, [Vite](https://vite.dev/) generates the following outputs:
+When running `npm run build`, [Vite](https://vite.dev/) generates the following relevant files (between others):
 
-dist/core.js and dist/core/index.d.ts
+- `dist/core.js` and `dist/core/index.d.ts`
 
-dist/react.js and dist/react/index.d.ts
+- `dist/react.js` and `dist/react/index.d.ts`
 
-However, generating files is not enough—we must also define how consumers are allowed to import the library. Modern Node.js versions and bundlers rely on the exports field in package.json to determine a package’s public API.
+However, generating files is not enough — we must also define how consumers are allowed to import the library. Modern environments and bundlers rely on the [`exports` field in `package.json` to determine a package’s public API](https://nodejs.org/api/packages.html#package-entry-points).
 
-The exports field maps import paths to actual files in your package. The special key "." represents the package root.
+The `exports` field maps import paths to actual files in your package. The special key `"."` represents the package root.
 
 For example:
 
+```json
 {
   "name": "my-awesome-lib",
   "exports": {
@@ -41,50 +42,41 @@ For example:
     "./submodule": "./src/submodule.js"
   }
 }
-
+```
 
 This configuration allows:
 
+```js
 import lib from "my-awesome-lib" → resolves to ./index.js
-
 import submodule from "my-awesome-lib/submodule" → resolves to ./src/submodule.js
-
-How this template uses exports
+```
 
 In this template, we expose:
 
-the vanilla version via my-lib/core
+- The vanilla version via `my-lib/core`. As a result, import lib from "my-lib/core" provides the vanilla implementation
 
-the React version via my-lib/react
+- The React version via `my-lib/react`. As a result, import lib from "my-lib/react" provides the React implementation
 
-Each export entry also specifies its corresponding TypeScript declaration file using the types condition.
+> [!NOTE]
+> Each export entry also specifies its corresponding TypeScript declaration file using the `types` condition.
 
-As a result:
+> [!NOTE]
+> Make sure to export all relevant runtime APIs and useful TypeScript types from src/core/index.ts and src/react/index.ts, so they are available to TypeScript consumers.
 
-import lib from "my-lib/core" provides the vanilla implementation
-
-import lib from "my-lib/react" provides the React implementation
-
-[!NOTE]
-Make sure to export all relevant runtime APIs and useful TypeScript types from src/core/index.ts and src/react/index.ts, so they are available to TypeScript consumers.
-
-[!NOTE]
-The main field also defines a package entry point, but when exports is present, it takes precedence in environments that support it.
+> [!NOTE]
+> The main field also defines a package entry point, but when exports is present, it takes precedence in environments that support it.
 We still define main and types as a fallback for older tooling that does not yet support the exports field.
 
-[!NOTE]
-The exports field strictly defines your public API.
-In environments that support it, importing any path not listed in exports will result in an ERR_PACKAGE_PATH_NOT_EXPORTED error.
-By contrast, environments that rely only on main allow importing arbitrary internal files.
+> [!NOTE]
+> The exports field strictly defines your public API.
+> In environments that support it, importing any path not listed in exports will result in an ERR_PACKAGE_PATH_NOT_EXPORTED error.
+> By contrast, environments that rely only on main allow importing arbitrary internal files.
 
-[!NOTE]
-Other relevant package.json fields worth mentioning:
-
-files: Controls which files are included when publishing to npm. In this template, only the dist/ directory is explicitly listed. Files such as README.md, LICENSE, and package.json are always included automatically.
-
-publishConfig: Defines publish-time settings. Scoped packages are private by default, so we explicitly mark the package as public to avoid accidental publish errors.
-
-private: When set to true, npm refuses to publish the package. This is useful for templates and internal packages and is enabled by default here.
+> [!NOTE]
+> Other relevant package.json fields worth mentioning:
+> - files: Controls which files are included when publishing to npm. In this template, only the dist/ directory is explicitly listed. Files such as README.md, LICENSE, and package.json are always included automatically.
+> - publishConfig: Defines publish-time settings. Scoped packages are private by default, so we explicitly mark the package as public to avoid accidental publish errors.
+> - private: When set to true, npm refuses to publish the package. This is useful for templates and internal packages and is enabled by default here.
 
 Development
 
