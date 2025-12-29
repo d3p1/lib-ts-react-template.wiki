@@ -4,7 +4,7 @@ The goal of this section is to explain how to configure the [WebStorm IDE](https
 
 ## Startup tasks
 
-This template provides several predefined startup tasks that can be run from [WebStorm](https://www.jetbrains.com/webstorm/):
+This template provides several predefined [startup tasks](https://www.jetbrains.com/help/webstorm/settings-tools-startup-tasks.html) that can be run from [WebStorm](https://www.jetbrains.com/webstorm/):
 
 - [**Dev**](https://github.com/d3p1/lib-ts-react-template/blob/main/.idea/runConfigurations/Dev.xml): Starts a Docker container intended for local development.
 - [**Server**](https://github.com/d3p1/lib-ts-react-template/blob/main/.idea/runConfigurations/Server.xml): Runs the development version of the application.
