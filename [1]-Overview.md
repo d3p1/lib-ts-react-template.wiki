@@ -16,9 +16,9 @@ In this template, we define [two library entry points](https://github.com/d3p1/l
 
 These entry files should explicitly export every feature that you want to expose to consumers of your library.
 
-Additionally, to keep the library bundle as small as possible, we externalize dependencies that should not be bundled. In particular, we do not want to bundle `react` into the output. To achieve this, [dependencies such as `react` are listed in `build.rollupOptions.external`](https://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L25), which tells [Rollup](https://rollupjs.org/) (and therefore [Vite](https://vite.dev/)) not to include them in the final bundle. These dependencies must also be [declared as `peerDependencies` in `package.json`](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L74). This communicates to consumers that they must provide these dependencies themselves for the library to function correctly. Furthermore, the [same dependencies should also be listed under `devDependencies`](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L65). In that way, you can use them during your development and are not installed as your package dependencies when a consumer installs your library.
+Additionally, to keep the library bundle as small as possible, we externalize dependencies that should not be bundled. In particular, we do not want to bundle `react` into the output. To achieve this, [dependencies such as `react` are listed in `build.rollupOptions.external`](https://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L25), which tells [Rollup](https://rollupjs.org/) (and therefore [Vite](https://vite.dev/)) not to include them in the final bundle. These dependencies must also be [declared as `peerDependencies` in `package.json`](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L74). This communicates to consumers that [they must provide these dependencies themselves for the library to function correctly](https://nodejs.org/en/blog/npm/peer-dependencies). Furthermore, the [same dependencies should also be listed under `devDependencies`](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L65). In that way, you can use them during your development and are not installed as your package dependencies when a consumer installs your library.
 
-Finally, to provide first-class [TypeScript](https://www.typescriptlang.org/) support, this template uses [`vite-plugin-dts`](https://www.npmjs.com/package/vite-plugin-dts) to generate `.d.ts` declaration files. We mostly follow the [recommended configuration](http://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L32), with one important customization: [files inside the `dev/` directory are excluded](https://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L33). This is necessary because [`tsconfig.app.json` includes that folder](https://github.com/d3p1/lib-ts-react-template/blob/main/tsconfig.app.json#L28) (so this directory that hosts the development site can use [TypeScript](https://www.typescriptlang.org/)), and without this exclusion, [`vite-plugin-dts`](https://www.npmjs.com/package/vite-plugin-dts) would also generate declaration files for development-only code.
+Finally, to provide first-class [TypeScript](https://www.typescriptlang.org/) support, this template uses [`vite-plugin-dts`](https://www.npmjs.com/package/vite-plugin-dts) to generate `.d.ts` declaration files. We mostly follow the [recommended configuration](http://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L32), with one important customization: [files inside the `dev/` directory are excluded](https://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L33). This is necessary because [`tsconfig.app.json` includes that folder](https://github.com/d3p1/lib-ts-react-template/blob/main/tsconfig.app.json#L28) (so this directory that hosts the development site [can use TypeScript](https://www.typescriptlang.org/tsconfig/#include)), and without this exclusion, [`vite-plugin-dts`](https://www.npmjs.com/package/vite-plugin-dts) would also generate declaration files for development-only code.
 
 ## Library public API via `package.json`
 
@@ -53,30 +53,32 @@ import submodule from "my-awesome-lib/submodule" → resolves to ./src/submodule
 
 In this template, we expose:
 
-- The vanilla version via `my-lib/core`. As a result, import lib from "my-lib/core" provides the vanilla implementation
+- The [vanilla version via `{lib-name}/core`](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L11). As a result, `import lib from "{lib-name}/core"` provides the vanilla implementation
 
-- The React version via `my-lib/react`. As a result, import lib from "my-lib/react" provides the React implementation
-
-> [!NOTE]
-> Each export entry also specifies its corresponding TypeScript declaration file using the `types` condition.
+- The [React version via `{lib-name}/react`](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L17). As a result, `import lib from "{lib-name}/react"` provides the React implementation
 
 > [!NOTE]
-> Make sure to export all relevant runtime APIs and useful TypeScript types from src/core/index.ts and src/react/index.ts, so they are available to TypeScript consumers.
+> Each export entry also specifies its corresponding [TypeScript](https://www.typescriptlang.org/) declaration file using the `types` condition.
 
 > [!NOTE]
-> The main field also defines a package entry point, but when exports is present, it takes precedence in environments that support it.
-We still define main and types as a fallback for older tooling that does not yet support the exports field.
+> Make sure to export all relevant [TypeScript](https://www.typescriptlang.org/) types from `src/core/index.ts` and `src/react/index.ts`, so they are available to [TypeScript](https://www.typescriptlang.org/) consumers.
 
 > [!NOTE]
-> The exports field strictly defines your public API.
-> In environments that support it, importing any path not listed in exports will result in an ERR_PACKAGE_PATH_NOT_EXPORTED error.
-> By contrast, environments that rely only on main allow importing arbitrary internal files.
+> The `main` field also defines a package entry point, but when `exports` is present, it takes precedence in environments that support it. We still define [`main`](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L7) and [`types`](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L9) as a fallback for older tooling that does not yet support the `exports` field.
 
 > [!NOTE]
-> Other relevant package.json fields worth mentioning:
-> - files: Controls which files are included when publishing to npm. In this template, only the dist/ directory is explicitly listed. Files such as README.md, LICENSE, and package.json are always included automatically.
-> - publishConfig: Defines publish-time settings. Scoped packages are private by default, so we explicitly mark the package as public to avoid accidental publish errors.
-> - private: When set to true, npm refuses to publish the package. This is useful for templates and internal packages and is enabled by default here.
+> The `exports` field strictly defines your public API.
+> In environments that support it, importing any path not listed in exports will result in an `ERR_PACKAGE_PATH_NOT_EXPORTED` error.
+> By contrast, environments that rely only on `main` allow importing arbitrary internal files.
+
+> [!NOTE]
+> Other relevant `package.json` fields worth mentioning:
+>
+> - [`files`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#files): Controls which files are included when publishing to `npm`. In this template, only the [`dist/` directory is explicitly listed](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L24). Files such as `README.md`, `LICENSE`, and `package.json` are always included automatically.
+>
+> - [`publishConfig`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#publishconfig): Defines publish-time settings. Scoped packages are private by default, so [we explicitly mark the package as public](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L79) to avoid errors related to private packages.
+>
+> - [`private`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#private): When set to true, `npm` refuses to publish the package. That is why [we set it to `false` by default](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L5).
 
 Development
 
