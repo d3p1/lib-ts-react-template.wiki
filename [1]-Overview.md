@@ -80,38 +80,26 @@ In this template, we expose:
 >
 > - [`private`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#private): When set to true, `npm` refuses to publish the package. That is why [we set it to `false` by default](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L5).
 
-Development
+## Development
 
-Once the build setup and public API are defined, the project is ready for development.
+To provide a good development experience, this template includes a local development site located in the [dev/]() folder. Since [Vite serves all files under `<root>`](https://vite.dev/guide/build#multi-page-app), you can access it at:
 
-To provide a good development experience, this template includes a local development site located in the [dev/](https://github.com/d3p1/lib-ts-react-template/wiki/%5B1%5D-Overview/dev)
- folder. Since [Vite](https://vite.dev/) serves all files under <root>, you can access it at:
+- `http://localhost:5173/dev/`
 
-http://localhost:5173/dev/
-
-
-Inside this development site, you can install the local version of the library without publishing it by running:
-
-npm install ../
-
-
-(Remember to remove the sample dependency beforehand.)
+Inside this development site, you can [install the local version of the library without publishing it by running `npm install ../`](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages#testing-your-package) (remember to remove the sample dependency beforehand). 
 
 This setup allows you to validate changes to the library in real time during development.
 
-Commit conventions
+One important thing to notice is that every commit must follow this [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format:
 
-Every commit must follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
- format:
-
+```
 <type>(<scope>): <description> [<issue-number>]
+```
 
+This convention is required by the [release workflow](https://github.com/d3p1/lib-ts-react-template/.github/workflows/release.yml), which analyzes commit messages to automatically determine version bumps and generate release notes.
 
-This convention is required by the [release workflow](https://github.com/d3p1/lib-ts-react-template/wiki/%5B1%5D-Overview/.github/workflows/release.yml)
-, which analyzes commit messages to automatically determine version bumps and generate release notes.
-
-[!NOTE]
-This project uses Husky and Commitlint with a custom configuration to enforce this commit format.
+> [!NOTE]
+> This project uses [`husky`](https://typicode.github.io/husky/) and [`commitlint`](https://commitlint.js.org/) with a [custom configuration](https://github.com/d3p1/commitlint-config) to enforce this commit format.
 
 Ship
 
