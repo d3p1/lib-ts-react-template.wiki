@@ -101,15 +101,8 @@ This convention is required by the [release workflow](https://github.com/d3p1/li
 > [!NOTE]
 > This project uses [`husky`](https://typicode.github.io/husky/) and [`commitlint`](https://commitlint.js.org/) with a [custom configuration](https://github.com/d3p1/commitlint-config) to enforce this commit format.
 
-Ship
+## Ship
 
-On every push, the [automated release workflow](https://github.com/d3p1/lib-ts-react-template/wiki/%5B1%5D-Overview/.github/workflows/release.yml)
- is triggered.
+On every push, the [automated release workflow](https://github.com/d3p1/lib-ts-react-template/.github/workflows/release.yml) is triggered.
 
-It uses a custom wrapper around Semantic Releasify to:
-
-generate or update a CHANGELOG.md,
-
-create a GitHub release,
-
-and publish the package to npm.
+It uses a [custom wrapper](https://github.com/d3p1/semantic-releasify) around [Semantic Release](https://github.com/semantic-release/semantic-release) to generate or update a `CHANGELOG.md`, create a GitHub release, and publish the package to `npm`.
