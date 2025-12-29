@@ -1,3 +1,3 @@
 - [[1] Overview](https://github.com/d3p1/lib-ts-react-template/wiki/%5B1%5D-Overview)
-- [[2] Recommended folder structure](https://github.com/d3p1/lib-ts-react-template/wiki/%5B3%5D-Recommended-folder-structure)
-- [[3] WebStorm configuration](https://github.com/d3p1/lib-ts-react-template/wiki/%5B4%5D-WebStorm-configuration)
+- [[2] Recommended folder structure](https://github.com/d3p1/lib-ts-react-template/wiki/%5B2%5D-Recommended-folder-structure)
+- [[3] WebStorm configuration](https://github.com/d3p1/lib-ts-react-template/wiki/%5B3%5D-WebStorm-configuration)
