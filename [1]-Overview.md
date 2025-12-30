@@ -79,6 +79,8 @@ In this template, we expose:
 > - [`publishConfig`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#publishconfig): Defines publish-time settings. Scoped packages are private by default, so [we explicitly mark the package as public](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L79) to avoid errors related to private packages.
 >
 > - [`private`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#private): When set to true, `npm` refuses to publish the package. That is why [we set it to `false` by default](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L5).
+>
+> - [`prepublishOnly` script](https://github.com/d3p1/lib-ts-react-template/blob/main/package.json#L36): This command will be run always before `npm publish`. It installs dependencies and generates the bundle so it then can be published. In this way, we can avoid remembering to do these steps before each manual `npm publish`. However, this could cause some repeated steps in the [release workflow](https://github.com/d3p1/lib-ts-react-template/blob/main/.github/workflows/release.yml#L38), but it is considered that the gains are greater than the losses.
 
 ## Development
 
@@ -96,13 +98,13 @@ One important thing to notice is that every commit must follow this [Conventiona
 <type>(<scope>): <description> [<issue-number>]
 ```
 
-This convention is required by the [release workflow](https://github.com/d3p1/lib-ts-react-template/.github/workflows/release.yml), which analyzes commit messages to automatically determine version bumps and generate release notes.
+This convention is required by the [release workflow](https://github.com/d3p1/lib-ts-react-template/blob/main/.github/workflows/release.yml), which analyzes commit messages to automatically determine version bumps and generate release notes.
 
 > [!NOTE]
 > This project uses [`husky`](https://typicode.github.io/husky/) and [`commitlint`](https://commitlint.js.org/) with a [custom configuration](https://github.com/d3p1/commitlint-config) to enforce this commit format.
 
 ## Ship
 
-On every push, the [automated release workflow](https://github.com/d3p1/lib-ts-react-template/.github/workflows/release.yml) is triggered.
+On every push, the [automated release workflow](https://github.com/d3p1/lib-ts-react-template/blob/main/.github/workflows/release.yml) is triggered.
 
 It uses a [custom wrapper](https://github.com/d3p1/semantic-releasify) around [Semantic Release](https://github.com/semantic-release/semantic-release) to generate or update a `CHANGELOG.md`, create a GitHub release, and publish the package to `npm`.
