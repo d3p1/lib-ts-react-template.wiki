@@ -23,7 +23,7 @@ Here is a brief explanation:
 
 - `core/`: This directory contains the vanilla version of the library.
 
-    - `core/app/`: This folder encloses feature-level implementations that orchestrate components and services to deliver complete, reusable application features.
+    - `core/app/`: This folder encloses feature-level implementations that orchestrate components and services to deliver complete, reusable application features. It also could work as a DI container.
 
     - `core/etc/`: This folder is intended for constants and configuration objects.
 
@@ -41,3 +41,6 @@ Here is a brief explanation:
     - `react/hooks/`: This directory is intended to be used for hooks. 
 
     - `react/types/`: This folder contains type definitions.
+
+> [!NOTE]
+> Examples of libraries that use this structure are [`img2pxl`](https://github.com/d3p1/img2pxl) and [`thr2pxl`](https://github.com/d3p1/thr2pxl).
