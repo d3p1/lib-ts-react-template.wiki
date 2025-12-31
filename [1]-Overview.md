@@ -103,6 +103,27 @@ This convention is required by the [release workflow](https://github.com/d3p1/li
 > [!NOTE]
 > This project uses [`husky`](https://typicode.github.io/husky/) and [`commitlint`](https://commitlint.js.org/) with a [custom configuration](https://github.com/d3p1/commitlint-config) to enforce this commit format.
 
+## Demo
+
+This template comes with a [starter demo page](https://github.com/d3p1/lib-ts-react-template/tree/main/www) that can be customized to showcase your library features. It is a [Next.js](https://nextjs.org/) app. The only important thing to highlight about this page is that it was necessary to customize the [`next.config.ts`](https://github.com/d3p1/lib-ts-react-template/blob/main/www/next.config.ts) to avoid the following warning:
+
+```
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /home/node/app/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /home/node/app/www/package-lock.json
+``` 
+
+To solve this, it was added the following setting (as it is explained in the [official docs](https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory)):
+
+```
+turbopack: {
+  root: __dirname,
+},
+```
+
 ## Ship
 
 On every push, the [automated release workflow](https://github.com/d3p1/lib-ts-react-template/blob/main/.github/workflows/release.yml) is triggered.
