@@ -23,7 +23,7 @@ Here is a brief explanation:
 
 - `core/`: This directory contains the vanilla version of the library.
 
-    - `core/app/`: This folder encloses feature-level implementations that orchestrate components and services to deliver complete, reusable application features. It also could work as a DI container.
+    - `core/app/`: This folder encloses feature-level implementations that orchestrate components (could also work as a dependency injection manager - DI container) and services to deliver complete, reusable application features.
 
     - `core/etc/`: This folder is intended for constants and configuration objects.
 
