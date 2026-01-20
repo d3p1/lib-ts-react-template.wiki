@@ -23,6 +23,9 @@ Additionally, to keep the library bundle as small as possible, we externalize de
 
 Finally, to provide first-class [TypeScript](https://www.typescriptlang.org/) support, this template uses [`vite-plugin-dts`](https://www.npmjs.com/package/vite-plugin-dts) to generate `.d.ts` declaration files. We mostly follow the [recommended configuration](http://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L32), with one important customization: [files inside the `dev/` directory are excluded](https://github.com/d3p1/lib-ts-react-template/blob/main/vite.config.ts#L33). This is necessary because [`tsconfig.app.json` includes that folder](https://github.com/d3p1/lib-ts-react-template/blob/main/tsconfig.app.json#L28) (so this directory that hosts the development site [can use TypeScript](https://www.typescriptlang.org/tsconfig/#include)), and without this exclusion, [`vite-plugin-dts`](https://www.npmjs.com/package/vite-plugin-dts) would also generate declaration files for development-only code.
 
+> [!NOTE]
+> It was added the [`rollup-preserve-directives`](https://www.npmjs.com/package/rollup-preserve-directives) plugin so the build does not eliminate the `'use client'` directive.
+
 ## Library public API via `package.json`
 
 When running `npm run build`, [Vite](https://vite.dev/) generates the following relevant files (between others):
